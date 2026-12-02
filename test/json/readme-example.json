@@ -1,0 +1,38 @@
+{
+    "$schema": "../../schema/policies.schema.json",
+    "defaultPolicies": {
+        "public": [
+            {
+                "layers": ["0"],
+                "restrictions": ["area51", "secret_data"]
+            }
+        ],
+        "authenticated": [
+            {
+                "layers": ["0", "1"],
+                "restrictions": ["area51"]
+            }
+        ]
+    },
+    "policies": [
+        {
+            "layers": ["0", "1", "2"],
+            "roles": ["${guests}"],
+            "restrictions": ["area51"]
+        }
+    ],
+    "properties": {
+        "guests": "41477fa98f444444855e1e0b7b132b45"
+    },
+    "restrictions": {
+        "area51": {
+            "type": "spatial",
+            "featuretypeurl": "https://gis.example.com:6443/arcgis/rest/services/RestricionAreas/FeatureServer/0",
+            "featurequery": "area_name = '51'"
+        },
+        "secret_data": {
+            "type": "field",
+            "hiddenfields": ["PLANET_OF_BIRTH", "IQ", "HUMAN_NAME"]
+        }
+    }
+}

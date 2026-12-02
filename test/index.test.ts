@@ -7,6 +7,9 @@ describe("policies.schema.json", function () {
     it("should accept an empty file", function () {
         expect(validatePolicy(getJson("./json/empty.json")).valid).toBe(true);
     });
+    it("should accept the README example", function () {
+        expect(validatePolicy(getJson("./json/readme-example.json")).valid).toBe(true);
+    });
     it("should accept an empty policies array", function () {
         expect(validatePolicy(getJson("./json/empty-policies.json")).valid).toBe(true);
     });
@@ -153,7 +156,11 @@ describe("policies.schema.json", function () {
     });
     it("should not accept a policy with empty role value", function () {
         expect(getErrors(validatePolicy(getJson("./json/policies-roles-no-empty-value.json")))).toMatchInlineSnapshot(
-            `""0" property must not have fewer than 1 characters\n"0" property must match pattern "^\\$\\{[A-Za-z][A-Za-z0-9_.-]*\\}$"\n"0" property must match a schema in anyOf\n"0" property must be equal to one of the allowed values\n"0" property must match a schema in anyOf"`
+            `
+          ""0" property must not have fewer than 1 characters
+          "0" property must match pattern "^\\$\\{[A-Za-z][A-Za-z0-9_.-]*\\}$"
+          "0" property must match a schema in anyOf"
+        `
         );
     });
     it("should not accept a policy with empty role array", function () {
@@ -181,6 +188,12 @@ describe("policies.schema.json", function () {
     });
     it("should accept a policy using ${key} expressions", function () {
         expect(validatePolicy(getJson("./json/policies-property-replacement-allowed.json")).valid).toBe(true);
+    });
+    it("should not accept the removed special role enhancedSecurity_any", function () {
+        expect(getErrors(validatePolicy(getJson("./json/policies-roles-enhancedsecurity-any.json")))).toMatchInlineSnapshot(`""1" property must not be valid"`);
+    });
+    it("should not accept the removed special role enhancedSecurity_authenticated", function () {
+        expect(getErrors(validatePolicy(getJson("./json/policies-roles-enhancedsecurity-authenticated.json")))).toMatchInlineSnapshot(`""1" property must not be valid"`);
     });
     it("should accept a policy with a priority", function () {
         expect(validatePolicy(getJson("./json/policies-priority.json")).valid).toBe(true);

@@ -53,31 +53,31 @@
             ],
             "$comment": "Non empty string array."
         },
-        "known-roles-type": {
+        "removed-roles-type": {
             "type": "string",
             "enum": ["enhancedSecurity_any", "enhancedSecurity_authenticated"],
-            "markdownEnumDescriptions": [
-                "Any user, even users not signed in.",
-                "Any user signed in to the portal organization."
-            ]
+            "$comment": "Former special roles, replaced by 'defaultPolicies.public' and 'defaultPolicies.authenticated'."
         },
         "policy-roles-type": {
             "type": "array",
             "uniqueItems": true,
             "minItems": 1,
             "items": {
-                "anyOf": [
+                "allOf": [
                     {
-                        "$ref": "#/definitions/non-empty-string-or-reference",
-                        "defaultSnippets": [
-                            {
-                                "label": "Role name...",
-                                "body": "${1:rolename}"
-                            }
-                        ]
+                        "$ref": "#/definitions/non-empty-string-or-reference"
                     },
                     {
-                        "$ref": "#/definitions/known-roles-type"
+                        "not": {
+                            "$ref": "#/definitions/removed-roles-type"
+                        },
+                        "errorMessage": "The special roles 'enhancedSecurity_any' and 'enhancedSecurity_authenticated' are no longer supported. Use 'defaultPolicies.public' or 'defaultPolicies.authenticated' instead."
+                    }
+                ],
+                "defaultSnippets": [
+                    {
+                        "label": "Role name...",
+                        "body": "${1:rolename}"
                     }
                 ]
             },
