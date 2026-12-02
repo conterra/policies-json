@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schema/policies.schema.json",
+  "defaultPolicies": {
+    "public": [
+      {
+        "restrictions": ["foo"]
+      }
+    ]
+  }
+}

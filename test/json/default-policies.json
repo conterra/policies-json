@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/policies.schema.json",
+  "extensions": {},
+  "defaultPolicies": {
+    "public": [
+      {
+        "layers": ["0-1"],
+        "restrictions": ["foo"]
+      }
+    ],
+    "authenticated": [
+      {
+        "layers": ["0-1"]
+      },
+      {
+        "layers": ["2"],
+        "restrictions": ["bar"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schema/policies.schema.json",
+  "defaultPolicies": {
+    "public": [
+      {
+        "layers": ["0"],
+        "priority": 3
+      }
+    ]
+  }
+}

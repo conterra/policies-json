@@ -1,6 +1,6 @@
 {
     "name": "policies-schema",
-    "version": "1.7.0",
+    "version": "2.0.0",
     "description": "json schema for security.manager policies",
     "scripts": {
         "test": "vitest"

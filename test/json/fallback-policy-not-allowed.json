@@ -1,0 +1,6 @@
+{
+  "$schema": "../../schema/policies.schema.json",
+  "fallbackPolicy": {
+    "layers": ["0"]
+  }
+}

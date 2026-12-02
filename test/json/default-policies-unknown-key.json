@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schema/policies.schema.json",
+  "defaultPolicies": {
+    "anonymous": [
+      {
+        "layers": ["0"]
+      }
+    ]
+  }
+}

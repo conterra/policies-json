@@ -1,6 +1,6 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema",
-    "$id": "https://raw.githubusercontent.com/conterra/policies-json/1.7.0/schema/policies.schema.json",
+    "$id": "https://raw.githubusercontent.com/conterra/policies-json/2.0.0/schema/policies.schema.json",
     "definitions": {
         "id-name": {
             "type": "string",
@@ -162,9 +162,10 @@
                 "$ref": "#/definitions/policy-type"
             }
         },
-        "fallback-policy-type": {
+        "default-policy-type": {
             "type": "object",
-            "description": "A policy chosen by security.manager if no other policies match a request.",
+            "description": "A default policy. Unlike regular policies it has no 'roles' and no 'priority'.",
+            "markdownDescription": "A default policy. Unlike regular policies it has no `roles` and no `priority`.",
             "additionalProperties": false,
             "required": ["layers"],
             "properties": {
@@ -184,11 +185,28 @@
             ],
             "examples": [{}]
         },
-        "fallback-policies-type": {
+        "default-policies-list-type": {
             "type": "array",
-            "description": "Policies chosen by security.manager if no other policies match a request.",
             "items": {
-                "$ref": "#/definitions/fallback-policy-type"
+                "$ref": "#/definitions/default-policy-type"
+            }
+        },
+        "default-policies-type": {
+            "type": "object",
+            "description": "Default policies for anonymous ('public') and authenticated ('authenticated') users.",
+            "markdownDescription": "Default policies for anonymous (`public`) and authenticated (`authenticated`) users.",
+            "additionalProperties": false,
+            "properties": {
+                "public": {
+                    "$ref": "#/definitions/default-policies-list-type",
+                    "description": "Policies for anonymous users.",
+                    "markdownDescription": "Policies for **anonymous** users."
+                },
+                "authenticated": {
+                    "$ref": "#/definitions/default-policies-list-type",
+                    "description": "Policies for authenticated users.",
+                    "markdownDescription": "Policies for **authenticated** users."
+                }
             }
         },
         "restriction-type": {
@@ -532,13 +550,8 @@
         "restrictions": {
             "$ref": "#/definitions/restriction-definitions-type"
         },
-        "fallbackPolicy": {
-            "$ref": "#/definitions/fallback-policy-type",
-            "deprecated": true,
-            "deprecationMessage": "This property is deprecated, please use 'fallbackPolicies' instead."
-        },
-        "fallbackPolicies": {
-            "$ref": "#/definitions/fallback-policies-type"
+        "defaultPolicies": {
+            "$ref": "#/definitions/default-policies-type"
         },
         "policies": {
             "$ref": "#/definitions/policies-type"
@@ -546,16 +559,5 @@
         "extensions": {
             "$ref": "#/definitions/extensions-type"
         }
-    },
-    "allOf": [
-        {
-            "not": {
-                "required": ["fallbackPolicy", "fallbackPolicies"]
-            },
-            "errorMessage": "Only property 'fallbackPolicy' or 'fallbackPolicies' is allowed."
-        },
-        {
-            "required": []
-        }
-    ]
+    }
 }

@@ -182,22 +182,6 @@ describe("policies.schema.json", function () {
     it("should accept a policy using ${key} expressions", function () {
         expect(validatePolicy(getJson("./json/policies-property-replacement-allowed.json")).valid).toBe(true);
     });
-    it("should accept a fallback policy", function () {
-        expect(validatePolicy(getJson("./json/fallback-policy.json")).valid).toBe(true);
-    });
-    it("should not accept a fallback policy with roles key", function () {
-        expect(getErrors(validatePolicy(getJson("./json/fallback-policy-with-roles.json")))).toMatchInlineSnapshot(
-            `"Property "roles" is not expected to be here"`
-        );
-    });
-    it("should accept fallback policies", function () {
-        expect(validatePolicy(getJson("./json/fallback-policies.json")).valid).toBe(true);
-    });
-    it("should accept fallback policies and a single fallback policy", function () {
-        expect(getErrors(validatePolicy(getJson("./json/fallback-policy-and-policies.json")))).toMatchInlineSnapshot(
-            `"Object must not be valid"`
-        );
-    });
     it("should accept a policy with a priority", function () {
         expect(validatePolicy(getJson("./json/policies-priority.json")).valid).toBe(true);
     });
@@ -224,10 +208,35 @@ describe("policies.schema.json", function () {
             `""priority" property type must be integer"`
         );
     });
-    it("should not accept a fallback policy with a priority", function () {
-        expect(getErrors(validatePolicy(getJson("./json/fallback-policies-with-priority.json")))).toMatchInlineSnapshot(
-            `"Property "priority" is not expected to be here"`
-        );
+    it("should accept default policies", function () {
+        expect(validatePolicy(getJson("./json/default-policies.json")).valid).toBe(true);
+    });
+    it("should accept an empty defaultPolicies object", function () {
+        expect(validatePolicy(getJson("./json/default-policies-empty.json")).valid).toBe(true);
+    });
+    it("should not accept a public default policy with roles", function () {
+        expect(getErrors(validatePolicy(getJson("./json/default-policies-public-with-roles.json")))).toMatchInlineSnapshot(`"Property "roles" is not expected to be here"`);
+    });
+    it("should not accept an authenticated default policy with roles", function () {
+        expect(getErrors(validatePolicy(getJson("./json/default-policies-authenticated-with-roles.json")))).toMatchInlineSnapshot(`"Property "roles" is not expected to be here"`);
+    });
+    it("should not accept a public default policy with a priority", function () {
+        expect(getErrors(validatePolicy(getJson("./json/default-policies-public-with-priority.json")))).toMatchInlineSnapshot(`"Property "priority" is not expected to be here"`);
+    });
+    it("should not accept an authenticated default policy with a priority", function () {
+        expect(getErrors(validatePolicy(getJson("./json/default-policies-authenticated-with-priority.json")))).toMatchInlineSnapshot(`"Property "priority" is not expected to be here"`);
+    });
+    it("should not accept unknown keys in defaultPolicies", function () {
+        expect(getErrors(validatePolicy(getJson("./json/default-policies-unknown-key.json")))).toMatchInlineSnapshot(`"Property "anonymous" is not expected to be here"`);
+    });
+    it("should not accept a default policy without layers", function () {
+        expect(getErrors(validatePolicy(getJson("./json/default-policies-layers-required.json")))).toMatchInlineSnapshot(`""0" property must have required property "layers""`);
+    });
+    it("should not accept fallbackPolicies anymore", function () {
+        expect(getErrors(validatePolicy(getJson("./json/fallback-policies-not-allowed.json")))).toMatchInlineSnapshot(`"Property "fallbackPolicies" is not expected to be here"`);
+    });
+    it("should not accept fallbackPolicy anymore", function () {
+        expect(getErrors(validatePolicy(getJson("./json/fallback-policy-not-allowed.json")))).toMatchInlineSnapshot(`"Property "fallbackPolicy" is not expected to be here"`);
     });
     it("should accept userinfoservice extension", function () {
         expect(validatePolicy(getJson("./json/extensions-userinfoservice.json")).valid).toBe(true);
