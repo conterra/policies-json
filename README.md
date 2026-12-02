@@ -18,8 +18,8 @@ An instance of the schema may look like this:
 ```json
 {
     "$schema": "https://raw.githubusercontent.com/conterra/policies-json/2.0.0/schema/policies.schema.json",
-    "defaultPolicies": {
-        "public": [
+    "fallbackPolicies": {
+        "anonymous": [
             {
                 "layers": ["0"],
                 "restrictions": ["area51", "secret_data"]

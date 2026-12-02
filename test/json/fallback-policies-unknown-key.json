@@ -1,10 +1,9 @@
 {
   "$schema": "../../schema/policies.schema.json",
-  "defaultPolicies": {
+  "fallbackPolicies": {
     "public": [
       {
-        "layers": ["0"],
-        "priority": 3
+        "layers": ["0"]
       }
     ]
   }

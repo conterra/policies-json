@@ -1,6 +1,6 @@
 {
   "$schema": "../../schema/policies.schema.json",
-  "defaultPolicies": {
+  "fallbackPolicies": {
     "authenticated": [
       {
         "layers": ["0-2"],

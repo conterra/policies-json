@@ -56,7 +56,7 @@
         "removed-roles-type": {
             "type": "string",
             "enum": ["enhancedSecurity_any", "enhancedSecurity_authenticated"],
-            "$comment": "Former special roles, replaced by 'defaultPolicies.public' and 'defaultPolicies.authenticated'."
+            "$comment": "Former special roles, replaced by 'fallbackPolicies.anonymous' and 'fallbackPolicies.authenticated'."
         },
         "policy-roles-type": {
             "type": "array",
@@ -71,7 +71,7 @@
                         "not": {
                             "$ref": "#/definitions/removed-roles-type"
                         },
-                        "errorMessage": "The special roles 'enhancedSecurity_any' and 'enhancedSecurity_authenticated' are no longer supported. Use 'defaultPolicies.public' or 'defaultPolicies.authenticated' instead."
+                        "errorMessage": "The special roles 'enhancedSecurity_any' and 'enhancedSecurity_authenticated' are no longer supported. Use 'fallbackPolicies.anonymous' or 'fallbackPolicies.authenticated' instead."
                     }
                 ],
                 "defaultSnippets": [
@@ -162,10 +162,10 @@
                 "$ref": "#/definitions/policy-type"
             }
         },
-        "default-policy-type": {
+        "fallback-policy-type": {
             "type": "object",
-            "description": "A default policy. Unlike regular policies it has no 'roles' and no 'priority'.",
-            "markdownDescription": "A default policy. Unlike regular policies it has no `roles` and no `priority`.",
+            "description": "A fallback policy. Unlike regular policies it has no 'roles' and no 'priority'.",
+            "markdownDescription": "A fallback policy. Unlike regular policies it has no `roles` and no `priority`.",
             "additionalProperties": false,
             "required": ["layers"],
             "properties": {
@@ -185,25 +185,25 @@
             ],
             "examples": [{}]
         },
-        "default-policies-list-type": {
+        "fallback-policies-list-type": {
             "type": "array",
             "items": {
-                "$ref": "#/definitions/default-policy-type"
+                "$ref": "#/definitions/fallback-policy-type"
             }
         },
-        "default-policies-type": {
+        "fallback-policies-type": {
             "type": "object",
-            "description": "Default policies for anonymous ('public') and authenticated ('authenticated') users.",
-            "markdownDescription": "Default policies for anonymous (`public`) and authenticated (`authenticated`) users.",
+            "description": "Fallback policies for anonymous and authenticated users.",
+            "markdownDescription": "Fallback policies for anonymous (`anonymous`) and authenticated (`authenticated`) users, without `roles` and `priority`.",
             "additionalProperties": false,
             "properties": {
-                "public": {
-                    "$ref": "#/definitions/default-policies-list-type",
+                "anonymous": {
+                    "$ref": "#/definitions/fallback-policies-list-type",
                     "description": "Policies for anonymous users.",
                     "markdownDescription": "Policies for **anonymous** users."
                 },
                 "authenticated": {
-                    "$ref": "#/definitions/default-policies-list-type",
+                    "$ref": "#/definitions/fallback-policies-list-type",
                     "description": "Policies for authenticated users.",
                     "markdownDescription": "Policies for **authenticated** users."
                 }
@@ -550,8 +550,8 @@
         "restrictions": {
             "$ref": "#/definitions/restriction-definitions-type"
         },
-        "defaultPolicies": {
-            "$ref": "#/definitions/default-policies-type"
+        "fallbackPolicies": {
+            "$ref": "#/definitions/fallback-policies-type"
         },
         "policies": {
             "$ref": "#/definitions/policies-type"

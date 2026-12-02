@@ -1,4 +1,4 @@
 {
   "$schema": "../../schema/policies.schema.json",
-  "defaultPolicies": {}
+  "fallbackPolicies": {}
 }
