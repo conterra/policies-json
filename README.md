@@ -1,6 +1,6 @@
-# Policies Schema | security.manager NEXT
+# Policies Schema | security.manager for ArcGIS
 
-The policies schema defines the [JSON schema](https://json-schema.org/) used for service access policies in security.manager NEXT.
+The policies schema defines the [JSON schema](https://json-schema.org/) used for service access policies in security.manager for ArcGIS.
 
 Referencing the [policies schema definition file](./schema/policies.schema.json) in policies JSON files serves two purposes:
 
