@@ -189,7 +189,16 @@
             "type": "array",
             "items": {
                 "$ref": "#/definitions/fallback-policy-type"
-            }
+            },
+            "defaultSnippets": [
+                {
+                    "body": [
+                        {
+                            "layers": ["$1"]
+                        }
+                    ]
+                }
+            ]
         },
         "fallback-policies-type": {
             "type": "object",
