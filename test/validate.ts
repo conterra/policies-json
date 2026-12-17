@@ -1,8 +1,8 @@
-import { Ajv, ValidateFunction } from "ajv";
+import { Ajv2020, ValidateFunction } from "ajv/dist/2020";
 import betterAjvErrors from "@stoplight/better-ajv-errors";
 import policySchema from "../schema/policies.schema.json";
 
-const ajv = new Ajv({
+const ajv = new Ajv2020({
     // for vscode schema extensions
     strict: false,
     discriminator: true,

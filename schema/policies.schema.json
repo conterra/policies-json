@@ -1,7 +1,7 @@
 {
-    "$schema": "http://json-schema.org/draft-07/schema",
-    "$id": "https://raw.githubusercontent.com/conterra/policies-json/1.7.0/schema/policies.schema.json",
-    "definitions": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/conterra/policies-json/1.8.0/schema/policies.schema.json",
+    "$defs": {
         "id-name": {
             "type": "string",
             "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
@@ -25,7 +25,7 @@
                     "minLength": 1
                 },
                 {
-                    "$ref": "#/definitions/property-replacement-value"
+                    "$ref": "#/$defs/property-replacement-value"
                 }
             ]
         },
@@ -37,14 +37,14 @@
             "type": "array",
             "uniqueItems": true,
             "items": {
-                "$ref": "#/definitions/non-empty-string"
+                "$ref": "#/$defs/non-empty-string"
             },
             "$comment": "String array."
         },
         "unique-non-empty-string-array": {
             "allOf": [
                 {
-                    "$ref": "#/definitions/unique-string-array"
+                    "$ref": "#/$defs/unique-string-array"
                 },
                 {
                     "type": "array",
@@ -68,7 +68,7 @@
             "items": {
                 "anyOf": [
                     {
-                        "$ref": "#/definitions/non-empty-string-or-reference",
+                        "$ref": "#/$defs/non-empty-string-or-reference",
                         "defaultSnippets": [
                             {
                                 "label": "Role name...",
@@ -77,7 +77,7 @@
                         ]
                     },
                     {
-                        "$ref": "#/definitions/known-roles-type"
+                        "$ref": "#/$defs/known-roles-type"
                     }
                 ]
             },
@@ -89,7 +89,7 @@
             "items": {
                 "anyOf": [
                     {
-                        "$ref": "#/definitions/non-empty-string-or-reference",
+                        "$ref": "#/$defs/non-empty-string-or-reference",
                         "defaultSnippets": [
                             {
                                 "label": "Layer ID...",
@@ -112,7 +112,7 @@
             "type": "array",
             "uniqueItems": true,
             "items": {
-                "$ref": "#/definitions/non-empty-string",
+                "$ref": "#/$defs/non-empty-string",
                 "defaultSnippets": [
                     {
                         "label": "Restriction reference...",
@@ -129,13 +129,13 @@
             "required": ["layers", "roles"],
             "properties": {
                 "layers": {
-                    "$ref": "#/definitions/policy-layers-type"
+                    "$ref": "#/$defs/policy-layers-type"
                 },
                 "roles": {
-                    "$ref": "#/definitions/policy-roles-type"
+                    "$ref": "#/$defs/policy-roles-type"
                 },
                 "restrictions": {
-                    "$ref": "#/definitions/policy-restrictions-type"
+                    "$ref": "#/$defs/policy-restrictions-type"
                 }
             },
             "defaultSnippets": [
@@ -151,7 +151,7 @@
         "policies-type": {
             "type": "array",
             "items": {
-                "$ref": "#/definitions/policy-type"
+                "$ref": "#/$defs/policy-type"
             }
         },
         "fallback-policy-type": {
@@ -161,10 +161,10 @@
             "required": ["layers"],
             "properties": {
                 "layers": {
-                    "$ref": "#/definitions/policy-layers-type"
+                    "$ref": "#/$defs/policy-layers-type"
                 },
                 "restrictions": {
-                    "$ref": "#/definitions/policy-restrictions-type"
+                    "$ref": "#/$defs/policy-restrictions-type"
                 }
             },
             "defaultSnippets": [
@@ -180,7 +180,7 @@
             "type": "array",
             "description": "Policies chosen by security.manager if no other policies match a request.",
             "items": {
-                "$ref": "#/definitions/fallback-policy-type"
+                "$ref": "#/$defs/fallback-policy-type"
             }
         },
         "restriction-type": {
@@ -208,16 +208,16 @@
                     },
                     "oneOf": [
                         {
-                            "$ref": "#/definitions/spatial-restriction-type"
+                            "$ref": "#/$defs/spatial-restriction-type"
                         },
                         {
-                            "$ref": "#/definitions/field-restriction-type"
+                            "$ref": "#/$defs/field-restriction-type"
                         },
                         {
-                            "$ref": "#/definitions/feature-restriction-type"
+                            "$ref": "#/$defs/feature-restriction-type"
                         },
                         {
-                            "$ref": "#/definitions/readonly-restriction-type"
+                            "$ref": "#/$defs/readonly-restriction-type"
                         }
                     ],
                     "errorMessage": {
@@ -261,7 +261,7 @@
                             "suggestSortText": "a"
                         },
                         "hiddenfields": {
-                            "$ref": "#/definitions/unique-non-empty-string-array",
+                            "$ref": "#/$defs/unique-non-empty-string-array",
                             "description": "List of field names as defined for a map service layer or table."
                         }
                     }
@@ -278,7 +278,7 @@
                             "suggestSortText": "a"
                         },
                         "allowedfields": {
-                            "$ref": "#/definitions/unique-string-array",
+                            "$ref": "#/$defs/unique-string-array",
                             "description": "List of field names as defined for a map service layer or table."
                         }
                     }
@@ -315,7 +315,7 @@
                     "suggestSortText": "a"
                 },
                 "featuretypeurl": {
-                    "$ref": "#/definitions/non-empty-string",
+                    "$ref": "#/$defs/non-empty-string",
                     "examples": [
                         "https://myserver:6443/arcgis/rest/services/folder1/service1/FeatureServer/0",
                         "/folder1/service1/FeatureServer/0"
@@ -323,7 +323,7 @@
                     "description": "URL that points to feature service layer. A relative reference is allowed."
                 },
                 "featurequery": {
-                    "$ref": "#/definitions/non-empty-string",
+                    "$ref": "#/$defs/non-empty-string",
                     "examples": ["state = 'California'", "state like 'C%'", "state in ['California', 'Nevada']"],
                     "description": "A definition query that selects the features of a feature layer defined by 'featuretypeurl'. These features define the allowed area.",
                     "markdownDescription": "A definition query that selects the features of a feature layer defined by `featuretypeurl`. These features define the allowed area."
@@ -338,7 +338,7 @@
                             ]
                         },
                         {
-                            "$ref": "#/definitions/property-replacement-value"
+                            "$ref": "#/$defs/property-replacement-value"
                         }
                     ],
                     "doNotSuggest": true,
@@ -356,7 +356,7 @@
                             ]
                         },
                         {
-                            "$ref": "#/definitions/property-replacement-value"
+                            "$ref": "#/$defs/property-replacement-value"
                         }
                     ],
                     "description": "Defines how spatial restrictions are applied to map image requests. Default is`soi-clipping`.",
@@ -386,7 +386,7 @@
                     "suggestSortText": "a"
                 },
                 "query": {
-                    "$ref": "#/definitions/non-empty-string",
+                    "$ref": "#/$defs/non-empty-string",
                     "description": "A definition expression (WHERE clause) that selects the allowed features.",
                     "examples": ["country = 'Germany'", "country like 'G%'", "country in ['Germany', 'France']"]
                 }
@@ -417,10 +417,10 @@
             "type": "object",
             "description": "Enumeration of restrictions by name. Can be referenced by policies.",
             "propertyNames": {
-                "$ref": "#/definitions/id-name"
+                "$ref": "#/$defs/id-name"
             },
             "additionalProperties": {
-                "$ref": "#/definitions/restriction-type"
+                "$ref": "#/$defs/restriction-type"
             },
             "examples": [{}]
         },
@@ -434,7 +434,7 @@
                 "markdownDescription": "A property that can be referenced as `${property_key}` in other values."
             },
             "propertyNames": {
-                "$ref": "#/definitions/id-name"
+                "$ref": "#/$defs/id-name"
             },
             "defaultSnippets": [
                 {
@@ -471,7 +471,7 @@
                     "description": "Enables (true) or disables (false) fetching of user attributes via the service."
                 },
                 "url": {
-                    "$ref": "#/definitions/non-empty-string",
+                    "$ref": "#/$defs/non-empty-string",
                     "description": "URL that points to the user info service."
                 },
                 "insecure": {
@@ -505,7 +505,7 @@
             "additionalProperties": false,
             "properties": {
                 "userInfoService": {
-                    "$ref": "#/definitions/user-info-service-type"
+                    "$ref": "#/$defs/user-info-service-type"
                 }
             }
         }
@@ -519,24 +519,24 @@
             "type": "string"
         },
         "properties": {
-            "$ref": "#/definitions/properties-type"
+            "$ref": "#/$defs/properties-type"
         },
         "restrictions": {
-            "$ref": "#/definitions/restriction-definitions-type"
+            "$ref": "#/$defs/restriction-definitions-type"
         },
         "fallbackPolicy": {
-            "$ref": "#/definitions/fallback-policy-type",
+            "$ref": "#/$defs/fallback-policy-type",
             "deprecated": true,
             "deprecationMessage": "This property is deprecated, please use 'fallbackPolicies' instead."
         },
         "fallbackPolicies": {
-            "$ref": "#/definitions/fallback-policies-type"
+            "$ref": "#/$defs/fallback-policies-type"
         },
         "policies": {
-            "$ref": "#/definitions/policies-type"
+            "$ref": "#/$defs/policies-type"
         },
         "extensions": {
-            "$ref": "#/definitions/extensions-type"
+            "$ref": "#/$defs/extensions-type"
         }
     },
     "allOf": [
